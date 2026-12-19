@@ -1,0 +1,13 @@
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+RewriteCond %{THE_REQUEST} \s/+([^?\ ]*/)?pages/ [NC]
+RewriteRule ^pages/ - [F,L]
+
+RewriteRule ^$ pages/public/homepage.php [L]
+RewriteRule ^(about|contact|event_details|events|homepage|login|logout|payment|payment_success|process_booking|process_payment|register)\.php$ pages/public/$1.php [L,QSA]
+RewriteRule ^(book-ticket|bookings|profile|userDashboard|view-qr)\.php$ pages/user/$1.php [L,QSA]
+RewriteRule ^(add_event|admin_dashboard|admin_login|admin_logout|delete_event|edit_event|manage_events|manage_users|settings|view_event)\.php$ pages/admin/$1.php [L,QSA]
